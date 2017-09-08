@@ -22,7 +22,7 @@ One step is performing one instruction.
 
 # Challenging the output of the task
 
-If a verifier disagrees with the output, it can post a challenge using contract https://github.com/mrsmkl/spec/blob/master/solidity/interactive.sol
+If a verifier disagrees with the output, it can post a challenge using contract https://github.com/mrsmkl/spec/blob/master/solidity/interactive.sol (This contract is not tested at the moment, so many details are wrong)
 
 The contract has the following inputs and global variables:
 * `start_state`: specification of the task.
