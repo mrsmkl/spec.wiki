@@ -46,7 +46,7 @@ https://github.com/mrsmkl/spec/blob/master/solidity/instruction.sol
 
 ## Phases
 
-When the point of disagreement is found, the prover can use the off-line interpreter to generate a proof of correctness of the transaction. It has the following components:
+When the point of disagreement is found, the prover can use the off-line interpreter to generate a proof of correctness of the transition step. The off-line interpreter will generate a proof with the following components:
 * `states`: First state hash in the list is the last agreed state, last state in the list is first disagreed state. Others are state hashes for the intermediate states.
 * `fetch`: proof of correctness for the phase that fetches the instruction.
 * `init`: phase for initializing registers
