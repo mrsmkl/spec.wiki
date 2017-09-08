@@ -87,10 +87,10 @@ Perhaps the idea is easier to understand if the method is written in the followi
 ```
 
 This method gets as an argument the state before fetching `state1`, the current state of the VM `vm` and the Merkle proof for the opcode. It returns the hash of the state after fetching. In this case the result state is just the previous state of the VM and the fetched opcode. What the lines do:
-1 Check that the hash of the VM state is correct.
-2 Check that the Merkle proof is correct i.e. it can be used to generate the Merkle root.
-3 Retrieve the opcode from the proof.
-4 Create the new state, it is just the previous VM state because nothing was changed, and the retrieved operation. Then return the hash of this state.
+1. Check that the hash of the VM state is correct.
+2. Check that the Merkle proof is correct i.e. it can be used to generate the Merkle root.
+3. Retrieve the opcode from the proof.
+4. Create the new state, it is just the previous VM state because nothing was changed, and the retrieved operation. Then return the hash of this state.
 
 To have less phases, it would be easy to initialize the registers at the same time, the immediate value would just have to be read from the opcode.
 
