@@ -56,7 +56,7 @@ When the point of disagreement is found, the prover can use the off-line interpr
 * `write2`: second write from some register to memory or stack.
 * `pc`: updating program counter.
 * `stack_ptr`, `break_ptr`, `call_ptr`: updating pointers.
-* `memsize`: updating the memory size. After this phase, we should be in the .
+* `memsize`: updating the memory size. After this phase, we should be in the final state of the transition (the first state where the players disagree).
 
 So that all phases won't have to be checked, the challenger select the phase where it sees the error happening. The prover can then post one of the proofs that will be checked by the on-line interpreter. (Actually the challenger could just provide a proof that some of the phases generates a different state compared to what prover claimed.)
 
