@@ -1,6 +1,6 @@
 # Running the task
 
-Before the task is ran, its specification must be posted to blockchain. We assume that the specification is the hash of the initial state of the VM (`start_state`). It is calculated from the following fields:
+Before the task is ran, its specification must be posted to blockchain. We assume that the specification is the hash of the initial state of the VM (`start_state`). The VM has the following fields:
 * `code`: Merkle root of the op code array.
 * `stack`: Merkle root of the stack.
 * `break_stack1` and `break_stack2`: Merkle roots of the control stack.
@@ -11,6 +11,8 @@ Before the task is ran, its specification must be posted to blockchain. We assum
 * `break_ptr`: Pointer to the top of the control stack.
 * `call_ptr`: Pointer to the top of the call stack.
 * `memsize`: Size of the memory.
+
+In the offline interpreter there are of course just arrays instead of merkle roots.
 
 https://github.com/mrsmkl/spec/blob/master/interpreter/merkle/mrun.ml#L8
 
