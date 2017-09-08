@@ -33,11 +33,15 @@ It has the following fields:
 * `idx2`: First known step where bot players disagree.
 * `proof[i]`: Perhaps should be called states, these are the hashes of the VM after `i` steps. If there is no hash, it means that it has not been posted to the blockchain yet.
 
-If it is the provers turn, it will use the `report` method to post a hash of a state between `idx1` and `idx2`. For example if binary search is used, this will be hash of state `idx1 + (idx2-idx1)/2`.
+If it is the provers turn, it will use the `report` method to post a hash of a state between `idx1` and `idx2`. For example if binary search is used, this will be hash of state `idx1 + (idx2-idx1)/2` (check formula).
 
 If it is the challengers turn, in binary search it will tell if it agrees or disagrees with the state that prover posted previously.
 
+Eventually if the players do not give up, they will find the first state where they disagree (in `idx2`). Then `proof[idx1]` will have the last state where they agree (`idx2 == idx1+1`). The prover will then have to show that when one instruction is ran in the state with hash `proof[idx1]` then the resulting state is `proof[idx2]`. To make the checking more easy, each step is divided into several "phases", so next the prover will post all the intermediate states between `proof[idx1]` and `proof[idx2]`.
+
 # Checking single instruction
+
+https://github.com/mrsmkl/spec/blob/master/solidity/instruction.sol
 
 ## Phases
 
