@@ -27,10 +27,10 @@ The contract has the following inputs and global variables:
 * `steps`: steps taken in the computation.
 * `prover`: address of the prover who claims that the end result of computing from `start_state` is `end_state`.
 * `challenger`: address of the challenger that disagrees with the `end_state`
-* `next`: tells whose turn it is to make a move next. Can only be `prover` or `challenger`.
+* `next`: tells whose turn it is to make the next move. Can only be `prover` or `challenger`.
 * `clock` and `timeout`: if the player whose turn is next hasn't performed the step after `timeout` blocks, that player will lose.
-* `idx1`: Last known step that both players agree.
-* `idx2`: First known step where bot players disagree.
+* `idx1`: Last known state where both players agree.
+* `idx2`: First known state where bot players disagree.
 * `proof[i]`: Perhaps should be called states, these are the hashes of the VM after `i` steps. If there is no hash, it means that it has not been posted to the blockchain yet. `O(log steps)` hashes will be posted to blockchain.
 
 If it is the provers turn, it will use the `report` method to post a hash of a state between `idx1` and `idx2`. For example if binary search is used, this will be hash of state `idx1 + (idx2-idx1)/2` (check formula).
