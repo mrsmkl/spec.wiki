@@ -76,7 +76,7 @@ For example if the disagreement is in the `fetch` phase, the prover will first u
     }
 ```
 
-Perhaps the idea is easier to understand if the method is written in the following way:
+Perhaps the idea is easier to understand if the method is written in the following way (without checking):
 ```
     function performFetch(bytes32 state1, bytes32[] proof, VM vm) returns (bytes32) {
         require(state1 == hashVM(vm));
