@@ -31,7 +31,7 @@ It has the following fields:
 * `clock` and `timeout`: if the player whose turn is next hasn't performed the step after `timeout` blocks, that player will lose.
 * `idx1`: Last known step that both players agree.
 * `idx2`: First known step where bot players disagree.
-* `proof[i]`: Perhaps should be called states, these are the hashes of the VM after `i` steps. If there is no hash, it means that it has not been posted to the blockchain yet.
+* `proof[i]`: Perhaps should be called states, these are the hashes of the VM after `i` steps. If there is no hash, it means that it has not been posted to the blockchain yet. `O(log steps)` hashes will be posted to blockchain.
 
 If it is the provers turn, it will use the `report` method to post a hash of a state between `idx1` and `idx2`. For example if binary search is used, this will be hash of state `idx1 + (idx2-idx1)/2` (check formula).
 
@@ -45,5 +45,55 @@ https://github.com/mrsmkl/spec/blob/master/solidity/instruction.sol
 
 ## Phases
 
+When the point of disagreement is found, the prover can use the off-line interpreter to generate a proof of correctness of the transaction. It has the following components:
+* `states`: First state hash in the list is the last agreed state, last state in the list is first disagreed state. Others are state hashes for the intermediate states.
+* `fetch`: proof of correctness for the phase that fetches the instruction.
+* `init`: phase for initializing registers
+* `reg1`, `reg2` and `reg3`: phases for reading into registers.
+* `alu`: arithmetic operation, result will be in register `reg1`.
+* `write1`: first write from some register to memory or stack.
+* `write2`: second write from some register to memory or stack.
+* `pc`: updating program counter.
+* `stack_ptr`, `break_ptr`, `call_ptr`: updating pointers.
+* `memsize`: updating the memory size. After this phase, we should be in the .
+
+So that all phases won't have to be checked, the challenger select the phase where it sees the error happening. The prover can then post one of the proofs that will be checked by the on-line interpreter. (Actually the challenger could just provide a proof that some of the phases generates a different state compared to what prover claimed.)
+
+## Example of on-line interpreter operation
+
+For example if the disagreement is in the `fetch` phase, the prover will first use `setVM` method to send the VM state in the first agreed state (`phase[0]`). Now the challenger claims that `phase[1]` is wrong. The array `proof` is the Merkle proof that tells which opcode is in location `vm.pc`. This proof is checked in line `require(vm.code == getRoot(proof, vm.pc))`. The opcode is retrieved from the proof using `getLeaf` method. Now a new state can be generated, and we can compare if it was the same as claimed
+```
+    function proveFetch(bytes32[] proof) returns (bool) {
+        require(init == 0 && msg.sender == prover);
+        bytes32 state1 = phases[0];
+        bytes32 state2 = phases[1];
+        bytes32 op = getLeaf(proof, vm.pc);
+        require(state1 == hashVM());
+        require(state2 == sha3(state1, op));
+        require(vm.code == getRoot(proof, vm.pc));
+        winner = prover;
+        return true;
+    }
+```
+
+Perhaps the idea is easier to understand if the method is written in the following way:
+```
+    function performFetch(bytes32 state1, bytes32[] proof, VM vm) returns (bytes32) {
+        require(state1 == hashVM(vm));
+        require(vm.code == getRoot(proof, vm.pc));
+        bytes32 op = getLeaf(proof, vm.pc);
+        return sha3(state1, op);
+    }
+```
+
+This method gets as an argument the state before fetching `state1`, the current state of the VM `vm` and the Merkle proof for the opcode. It returns the hash of the state after fetching. In this case the result state is just the previous state of the VM and the fetched opcode. What the lines do:
+1 Check that the hash of the VM state is correct.
+2 Check that the Merkle proof is correct i.e. it can be used to generate the Merkle root.
+3 Retrieve the opcode from the proof.
+4 Create the new state, it is just the previous VM state because nothing was changed, and the retrieved operation. Then return the hash of this state.
+
+To have less phases, it would be easy to initialize the registers at the same time, the immediate value would just have to be read from the opcode.
+
 ## Merkle proofs
 
+The phases have been designed so that in each phase there is at most one Merkle proof that is needed.
