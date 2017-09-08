@@ -21,7 +21,7 @@ the computation took. (There will have to be a flag in the VM to tell that the e
 
 If a verifier disagrees with the output, it can post a challenge using contract https://github.com/mrsmkl/spec/blob/master/solidity/interactive.sol
 
-It has the following fields:
+The contract has the following inputs and global variables:
 * `start_state`: specification of the task.
 * `end_state`: the posted result of the computation task.
 * `steps`: steps taken in the computation.
