@@ -16,6 +16,7 @@ https://github.com/mrsmkl/spec/blob/master/interpreter/merkle/mrun.ml#L8
 
 The prover will then run the task with off-line interpreter and post the hash of the end state and the number of steps
 the computation took. (There will have to be a flag in the VM to tell that the execution has ended or something).
+One step is performing one instruction.
 
 # Challenging the output of the task
 
@@ -35,9 +36,9 @@ The contract has the following inputs and global variables:
 
 If it is the provers turn, it will use the `report` method to post a hash of a state between `idx1` and `idx2`. For example if binary search is used, this will be hash of state `idx1 + (idx2-idx1)/2` (check formula).
 
-If it is the challengers turn, in binary search it will tell if it agrees or disagrees with the state that prover posted previously.
+If it is the challengers turn, for example in binary search it will tell if it agrees or disagrees with the state that the prover posted previously.
 
-Eventually if the players do not give up, they will find the first state where they disagree (in `idx2`). Then `proof[idx1]` will have the last state where they agree (`idx2 == idx1+1`). The prover will then have to show that when one instruction is ran in the state with hash `proof[idx1]` then the resulting state is `proof[idx2]`. To make the checking more easy, each step is divided into several "phases", so next the prover will post all the intermediate states between `proof[idx1]` and `proof[idx2]`.
+Eventually if the players do not give up, they will find the first state where they disagree (it will be in `proof[idx2]`). Then `proof[idx1]` will have the last state where they agree (`idx2 == idx1+1`). Now the prover will have to show that when one instruction is ran in the state with hash `proof[idx1]` then the resulting state is `proof[idx2]`. To make the checking more easy, each step is divided into several "phases", so the prover will next post all the intermediate states between `proof[idx1]` and `proof[idx2]`.
 
 # Checking single instruction
 
