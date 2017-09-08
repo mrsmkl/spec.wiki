@@ -38,9 +38,10 @@ This will make a proof for step 4 in the computation. Because there are many tes
 
 # Testing on-chain interpreter
 
-Install the test server:
+Install the test server. Testrpc seems to require a recent version of Node.js:
 ```
-sudo apt-get install npm
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+sudo apt-get install -y nodejs
 sudo npm install -g ethereumjs-testrpc
 ```
 
@@ -73,6 +74,7 @@ Comment and uncomment the lines in the end of `test.js` to select which phase is
 
 Running the test:
 ```
+npm install web3
 node test.js
 ```
 If the test doesn't output an error, it should have passed. If the proof was wrong, then it will complain about invalid EVM opcode (this is how reverting the state is currently handled in the EVM).
